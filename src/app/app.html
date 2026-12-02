@@ -1,6 +1,15 @@
 <header>
   <h1>Lost and Found</h1>
   <p>Browse and report lost and found items</p>
+  <nav aria-label="Account">
+  @if (currentUser(); as user) {
+    <span>Signed in as {{ user.name }}</span>
+    <button matButton type="button" (click)="logout()">Log out</button>
+  } @else {
+    <a matButton routerLink="/login">Log in</a>
+    <a matButton routerLink="/register">Create account</a>
+  }
+</nav>
 </header>
 
 <main>
